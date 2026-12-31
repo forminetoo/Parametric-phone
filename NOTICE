@@ -1,0 +1,70 @@
+Parametric — Phone / Single-File Edition
+NOTICE (attribution and modifications)
+=======================================
+
+Upstream work
+-------------
+This distribution is a derivative of "Parametric", originally part of
+HeyPuter/everything (https://github.com/heyputer/everything), subdirectory
+src/parametric.
+
+  Upstream project : Parametric (https://parametric.puter.com/)
+  Upstream repo    : https://github.com/heyputer/everything
+  Original authors : Parametric contributors
+  Original license : GNU Affero General Public License, version 3.0 only
+                     (AGPL-3.0-only), see LICENSE.
+
+Note on the two license layers upstream
+---------------------------------------
+The top-level HeyPuter/everything repository is licensed under MIT (Copyright
+(c) 2026 Puter Technologies Inc., github.com/HeyPuter/everything/blob/main/LICENSE),
+which is why GitHub's repository page shows "MIT license". However, the
+src/parametric subdirectory carries its own verbatim AGPL-3.0-only LICENSE
+(git blob d2649462558e527f69504cb49743314242ab6e8a) and its package.json
+declares "license": "AGPL-3.0-only". This derivative is based on src/parametric,
+so it follows the subdirectory's AGPL-3.0-only terms (the more restrictive of
+the two), not the repository-root MIT license. This is an unofficial derivative
+and is not endorsed by or affiliated with Puter Technologies Inc., Dassault
+Systemes (SolidWorks) or Siemens (Parasolid).
+
+No commercial sale of the software
+----------------------------------
+This software is distributed free of charge under AGPL-3.0-only; no exclusive
+or commercial license to the software itself is offered. It must not be sold or
+marketed as a cracked, licensed, "green" or official version of SolidWorks or
+any other commercial CAD product, nor represented as proprietary or
+self-developed while concealing its open-source origin. Only separate services
+(such as deployment, customization or training) may be charged for, subject to
+AGPL-3.0 and the rules of any platform involved.
+
+Modifications in this distribution
+----------------------------------
+1. Single-file HTML bundling (build_single_html.py): post-processes the
+   production build in dist/ to inline the JavaScript, CSS, Web Workers and
+   the OpenCascade WebAssembly kernel into one self-contained HTML file that
+   runs from file://. No TypeScript source files were modified.
+2. Mobile / touch interface enhancements (scoped to @media max-width:760px
+   and coarse pointers): compact titlebar, denser ribbon, single-column start
+   screen, safe-area insets, one-time gesture hint, content-fitting
+   PropertyManager panel with prominent collapse control.
+3. Offline save fallback: on file:// the app's "Could not save" fallback now
+   exports STEP (.step) by default with a success notification, so parts open
+   directly in SolidWorks and other CAD tools. The "Download Part File"
+   command still exports the native .parametric format.
+
+No upstream source code under src/ was altered; the enhancements are applied
+at bundle time by build_single_html.py. The resulting single-file HTML also
+embeds a copyright / AGPL-3.0-only / third-party attribution notice in its
+<head> so that every standalone copy carries the required notices (AGPL §5).
+
+License and third-party components
+----------------------------------
+This derivative work is licensed under the same AGPL-3.0-only; see LICENSE.
+It must be redistributed under the same license, retaining the upstream
+copyright notice and this NOTICE, and making the Corresponding Source
+available (included here under src/, public/, and build configuration).
+
+Third-party libraries retain their own licenses, listed in
+licenses/THIRD_PARTY_NOTICES.txt with full texts alongside. The OpenCascade
+geometry kernel (replicad-opencascadejs 1.1.0) is LGPL-2.1-only and is
+provided as a separate, replaceable WebAssembly module (kernel/*.wasm).

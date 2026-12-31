@@ -1,0 +1,16 @@
+# Dependencies & build output (regenerate with npm install && npm run build)
+node_modules/
+dist/
+
+# Editor / OS junk
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Logs & temp
+*.log
+_*.png
+_*.py
+_*.html
+_probe*.html

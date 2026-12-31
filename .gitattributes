@@ -1,0 +1,5 @@
+# Preserve the single-file HTML byte-for-byte (contains embedded base64 WASM)
+*.html -text
+*.wasm binary
+*.png binary
+*.jpg binary
